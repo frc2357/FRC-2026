@@ -66,17 +66,28 @@ WPILIB is the library used to interact wih our robot's hardware
 ## Install REV Hardware Client
 
 - Used to manage REV hardware
-- [Installer] (https://github.com/REVrobotics/REV-Software-Binaries/releases/latest)
+- [Installer](https://github.com/REVrobotics/REV-Software-Binaries/releases/latest)
 
 ## Phoenix Tuner X
 
 - Used to interact with CTRE hardware
 - Install from Microsoft Store
-- Or [here] (https://github.com/CrossTheRoadElec/Phoenix-Releases/releases/latest)
+- Or [here](https://github.com/CrossTheRoadElec/Phoenix-Releases/releases/latest)
 
 ## Choreo
 
 - Choreo has a lot of installers, if your on Windows you'll want the installer ending in `x86_64-setup.exe`
-- [Installer] (https://github.com/SleipnirGroup/Choreo/releases/latest)
+- [Installer](https://github.com/SleipnirGroup/Choreo/releases/latest)
+
+## AdvantageScope
+
+- Used to visualize the robot simulation ([Installer](https://docs.advantagescope.org/overview/installation/))
 
 **At this point all the necessary tools for development are installed**
+
+## Running and viewing the simulation
+
+- Open Advantage Scope
+- In WPILib VSCode, press `Ctrl+Shift+P` and run "WPILib: Simulate Robot Code"
+- In Advantage Scope, click "App" -> "Use Custom Assets Folder" -> select the `\<path-to-repository\>/robotbase/src/main/deploy/AdvantageScope` folder
+- In Advantage Scope, click "File" -> "Connect to Simulator" -> "NetworkTables 4"

@@ -496,15 +496,15 @@ public class Constants {
 
     public static final Dimensionless AXIS_MAX_SPEED = Percent.of(50);
 
-    public static final Dimensionless HOLD_DOWN_SPEED = Percent.of(-15);
+    public static final Dimensionless HOLD_DOWN_SPEED = Percent.of(15);
 
-    public static final Dimensionless RETRACT_SPEED = Percent.of(30);
+    public static final Dimensionless RETRACT_SPEED = Percent.of(-30);
 
-    public static final Dimensionless DEPLOY_SPEED = Percent.of(-30);
+    public static final Dimensionless DEPLOY_SPEED = Percent.of(30);
 
-    public static final Dimensionless PIT_UP_SPEED = Percent.of(10);
-    public static final Dimensionless JIGGLE_UP_SPEED = Percent.of(20);
-    public static final Dimensionless JIGGLE_DOWN_SPEED = Percent.of(-10);
+    public static final Dimensionless PIT_UP_SPEED = Percent.of(-10);
+    public static final Dimensionless JIGGLE_UP_SPEED = Percent.of(-20);
+    public static final Dimensionless JIGGLE_DOWN_SPEED = Percent.of(10);
 
     public static final Time JIGGLE_UP_TIME = Seconds.of(0.3);
     public static final Time PIT_UP_TIME = Seconds.of(1.5);

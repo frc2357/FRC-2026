@@ -104,7 +104,6 @@ public class Robot extends TimedRobot {
 
     cameraManager = new CameraManager();
 
-    swerve.registerTelemetry(logger::telemeterize);
     shotCalculator = new ShotCalculator();
     shooterCurveManager = new ShooterCurveManager();
 
