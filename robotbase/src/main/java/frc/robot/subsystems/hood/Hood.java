@@ -1,7 +1,6 @@
 package frc.robot.subsystems.hood;
 
 import static edu.wpi.first.units.Units.Degrees;
-import static edu.wpi.first.units.Units.Rotations;
 import static edu.wpi.first.units.Units.Value;
 
 import com.revrobotics.PersistMode;
@@ -12,6 +11,7 @@ import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Dimensionless;
@@ -86,6 +86,10 @@ public class Hood extends SubsystemBase {
 
   public void stop() {
     m_motor.stopMotor();
+  }
+
+  public Pose3d getHoodSimPose() {
+    return m_sim.getPose();
   }
 
   @Override

@@ -2,12 +2,12 @@ package frc.robot.subsystems.hood;
 
 import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Radians;
-import static edu.wpi.first.units.Units.RadiansPerSecond;
-import static edu.wpi.first.units.Units.Rotations;
 
 import com.revrobotics.sim.SparkAbsoluteEncoderSim;
 import com.revrobotics.sim.SparkMaxSim;
 import com.revrobotics.spark.SparkMax;
+import edu.wpi.first.math.geometry.Pose3d;
+import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.system.plant.LinearSystemId;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj.simulation.BatterySim;
@@ -21,6 +21,11 @@ public class HoodSim {
   private final SingleJointedArmSim m_armSim;
   private final SparkMaxSim m_motorSim;
   private final SparkAbsoluteEncoderSim m_absoluteEncoderSim;
+
+  private Pose3d m_currentPose = new Pose3d(
+    HOOD.SIMULATION_STATIC_OFFSET_TRANSLATION,
+    Rotation3d.kZero
+  );
 
   public HoodSim(SparkMax motor) {
     m_armSim = new SingleJointedArmSim(
@@ -84,16 +89,18 @@ public class HoodSim {
       Units.radiansToDegrees(m_armSim.getAngleRads())
     );
 
-    // System.out.println(
-    //   "HoodSim.update() - m_armSim.getAngleRads(): " +
-    //     m_armSim.getAngleRads() +
-    //     " radians | m_absoluteEncoderSim.getPosition(): " +
-    //     m_absoluteEncoderSim.getPosition() +
-    //     " rotations | m_absoluteEncoderSim.getPosition() in degrees: " +
-    //     Rotations.of(m_absoluteEncoderSim.getPosition()).in(Degrees) +
-    //     " degrees | m_motorSim.getAppliedOutput(): " +
-    //     m_motorSim.getAppliedOutput()
-    // );
+    m_currentPose = new Pose3d(
+      HOOD.SIMULATION_STATIC_OFFSET_TRANSLATION,
+      new Rotation3d(
+        Radians.of(-m_armSim.getAngleRads()),
+        Degrees.zero(),
+        Degrees.zero()
+      )
+    );
+  }
+
+  public Pose3d getPose() {
+    return m_currentPose;
   }
 
   public double getAngleRads() {

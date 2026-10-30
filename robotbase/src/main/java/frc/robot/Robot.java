@@ -7,6 +7,9 @@ package frc.robot;
 import com.ctre.phoenix6.SignalLogger;
 import com.revrobotics.util.StatusLogger;
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
+import edu.wpi.first.math.geometry.Pose3d;
+import edu.wpi.first.networktables.NetworkTableInstance;
+import edu.wpi.first.networktables.StructArrayPublisher;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.wpilibj.DataLogManager;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -81,6 +84,11 @@ public class Robot extends TimedRobot {
   private final Telemetry logger = new Telemetry(
     Constants.SWERVE.MAX_SPEED.in(Units.MetersPerSecond)
   );
+
+  private final StructArrayPublisher<Pose3d> componentPosesPublisher =
+    NetworkTableInstance.getDefault()
+      .getStructArrayTopic("Simulation/ComponentPoses", Pose3d.struct)
+      .publish();
 
   public Robot() {
     swerve = TunerConstants.createDrivetrain();
@@ -241,7 +249,15 @@ public class Robot extends TimedRobot {
   public void testExit() {}
 
   @Override
-  public void simulationPeriodic() {}
+  public void simulationPeriodic() {
+    componentPosesPublisher.set(
+      new Pose3d[] {
+        hood.getHoodSimPose(),
+        intakePivot.getIntakePivotSimPose(),
+        intakePivot.getHopperSimPose(),
+      }
+    );
+  }
 
   public static void initializeTuningController() {
     if (matchType == null) return;

@@ -9,6 +9,7 @@ import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkAbsoluteEncoder;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
+import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Dimensionless;
@@ -86,6 +87,14 @@ public class IntakePivot extends SubsystemBase {
     return isBelowPositionTrigger(
       INTAKE_PIVOT.INTAKE_DEPLOYED_ENCODER_ROTATIONS
     );
+  }
+
+  public Pose3d getIntakePivotSimPose() {
+    return m_sim.getCurrentIntakePivotPose();
+  }
+
+  public Pose3d getHopperSimPose() {
+    return m_sim.getHopperSimPose();
   }
 
   @Override

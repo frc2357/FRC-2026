@@ -474,13 +474,14 @@ public class Constants {
     public static final String MOTOR_NETWORK_KEY = "IntakePivotMotor";
 
     public static final Angle SIM_LOWER_ANGLE = Rotations.of(0);
-    public static final Angle SIM_UPPER_ANGLE = Rotations.of(0.67);
+    public static final Angle SIM_UPPER_ANGLE = Rotations.of(0.38);
     public static final Angle SIM_STARTING_POSITION = Rotations.of(0);
 
     public static final Current STALL_LIMIT = Amps.of(40);
 
     public static final SparkBaseConfig INTAKE_PIVOT_BASE_CONFIG =
       new SparkMaxConfig()
+        .inverted(true)
         .idleMode(IdleMode.kBrake)
         .voltageCompensation(12)
         .smartCurrentLimit(
@@ -522,6 +523,18 @@ public class Constants {
 
     // Maximum amount of time we can stall the intake against the hardstop without ripping it off
     public static final Time INTAKE_MAXIMUM_STALL_TIME = Seconds.of(3);
+
+    public static final Translation3d SIMULATION_STATIC_OFFSET_TRANSLATION =
+      new Translation3d(
+        Meters.of(0.269600),
+        Meters.zero(),
+        Meters.of(0.169566)
+      );
+  }
+
+  public static final class HOPPER {
+
+    public static final Distance TRAVEL_DISTANCE = Inches.of(12.25);
   }
 
   public static final class FEEDER {
@@ -884,6 +897,9 @@ public class Constants {
 
     public static final Distance LENGTH = Inches.of(8);
     public static final Mass MASS = Pounds.of(1.365);
+
+    public static final Translation3d SIMULATION_STATIC_OFFSET_TRANSLATION =
+      new Translation3d(Meters.of(-0.171), Meters.of(-0.072), Meters.of(0.382));
 
     public static final class SETPOINTS {
 
