@@ -108,22 +108,32 @@ public class Shooter extends SubsystemBase {
     m_leftMotor.set(0);
   }
 
-  public Trigger isAtInitialTargetVelocity() {
-    return new Trigger(() ->
-      RPM.of(m_leftMotor.getEncoder().getVelocity()).isNear(
-        m_targetVelocity,
-        SHOOTER.INITIAL_SCORE_TOLERANCE
-      )
-    ).debounce(SHOOTER.STABLE_VELOCITY.in(Seconds), DebounceType.kRising);
+  public boolean isAtInitialTargetVelocity() {
+    return RPM.of(m_leftMotor.getEncoder().getVelocity()).isNear(
+      m_targetVelocity,
+      SHOOTER.INITIAL_SCORE_TOLERANCE
+    );
   }
 
-  public Trigger isAtContinuousTargetVelocity() {
-    return new Trigger(() ->
-      RPM.of(m_leftMotor.getEncoder().getVelocity()).isNear(
-        m_targetVelocity,
-        SHOOTER.CONTINUOUS_SCORE_TOLERANCE.in(Value)
-      )
-    ).debounce(SHOOTER.STABLE_VELOCITY.in(Seconds), DebounceType.kRising);
+  public Trigger isAtInitialTargetVelocityTrigger() {
+    return new Trigger(this::isAtInitialTargetVelocity).debounce(
+      SHOOTER.STABLE_VELOCITY.in(Seconds),
+      DebounceType.kRising
+    );
+  }
+
+  public boolean isAtContinuousTargetVelocity() {
+    return RPM.of(m_leftMotor.getEncoder().getVelocity()).isNear(
+      m_targetVelocity,
+      SHOOTER.CONTINUOUS_SCORE_TOLERANCE.in(Value)
+    );
+  }
+
+  public Trigger isAtContinuousTargetVelocityTrigger() {
+    return new Trigger(this::isAtContinuousTargetVelocity).debounce(
+      SHOOTER.STABLE_VELOCITY.in(Seconds),
+      DebounceType.kRising
+    );
   }
 
   @Override

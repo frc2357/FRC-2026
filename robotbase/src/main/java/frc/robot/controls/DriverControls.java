@@ -30,6 +30,8 @@ import frc.robot.controls.util.RumbleInterface;
 public class DriverControls implements RumbleInterface {
 
   private CommandXboxController m_controller;
+  public Trigger isIntaking;
+  public Trigger isShooting;
 
   public DriverControls() {
     m_controller = new CommandXboxController(CONTROLLER.DRIVER_CONTROLLER_PORT);
@@ -38,10 +40,10 @@ public class DriverControls implements RumbleInterface {
 
   public void mapControls() {
     // Button chord for all buttons that cause intaking
-    Trigger isIntaking = m_controller.leftTrigger();
+    isIntaking = m_controller.leftTrigger();
 
     // Button chord for all buttons that cause shooting
-    Trigger isShooting = m_controller
+    isShooting = m_controller
       .rightTrigger()
       .or(m_controller.rightBumper())
       .or(m_controller.leftBumper())

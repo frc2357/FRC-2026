@@ -64,10 +64,11 @@ public class IntakePivot extends SubsystemBase {
   }
 
   public Trigger isIntakeCurrentStallingTrigger() {
+    Current stallThreshold = RobotBase.isSimulation()
+      ? INTAKE_PIVOT.SIM_AMP_STALL_THRESHOLD
+      : INTAKE_PIVOT.AMP_STALL_THRESHOLD;
     return new Trigger(() ->
-      Amps.of(getStatorCurrent().abs(Amps)).gte(
-        INTAKE_PIVOT.AMP_STALL_THRESHOLD
-      )
+      Amps.of(getStatorCurrent().abs(Amps)).gte(stallThreshold)
     );
   }
 
@@ -123,6 +124,10 @@ public class IntakePivot extends SubsystemBase {
     SmartDashboard.putBoolean(
       "Intake Pivot isInDeployedPositionTrigger",
       isInDeployedPositionTrigger().getAsBoolean()
+    );
+    SmartDashboard.putNumber(
+      "Intake Pivot Stator Current (Amps)",
+      getStatorCurrent().in(Amps)
     );
   }
 }

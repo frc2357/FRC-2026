@@ -73,6 +73,12 @@ public class Constants {
 
   public static final class ROBOT {
 
+    public static final Distance WIDTH = Inches.of(30);
+    public static final Distance LENGTH = Inches.of(24.5);
+    public static final Distance HEIGHT = Inches.of(21);
+
+    public static final int MAX_FUEL_CAPACITY = 50;
+
     public static final boolean PERFORMANCE_MODE = true;
 
     public static final TelemetryVerbosity MECHANISM_VERBOSITY =
@@ -510,15 +516,15 @@ public class Constants {
     public static final Time PIT_UP_TIME = Seconds.of(1.5);
 
     public static final Current AMP_STALL_THRESHOLD = Amps.of(30);
+    public static final Current SIM_AMP_STALL_THRESHOLD = Amps.of(10);
     public static final Time TIME_TO_STALL = Seconds.of(0.1);
 
     // When intake is zeroed at the upper hard stops, fully deployed is about 0.67 rotations
-    public static final Angle FULLY_DEPLOYED_ROTATIONS = Rotations.of(0.65);
     public static final Angle INTAKE_DEPLOYED_ENCODER_ROTATIONS = Rotations.of(
-      0.60
+      0.38
     );
     public static final Angle INTAKE_JIGGLE_UP_ENCODER_ROTATIONS = Rotations.of(
-      0.45
+      0.22
     );
 
     // Maximum amount of time we can stall the intake against the hardstop without ripping it off
@@ -663,6 +669,13 @@ public class Constants {
 
   public static final class SHOOTER {
 
+    public static final double SIM_FUEL_PER_SECOND = 8;
+    public static final double SIM_TIME_BETWEEN_SHOT = 1 / SIM_FUEL_PER_SECOND;
+
+    // Flywheel linear velocity does not fully transfer to the fuel. ReCalc accounts for this in their Flywheel calculator.
+    // This value was calculated by dividing the flywheel linear velocity by the exit velocity from ReCalc.
+    public static final double SIM_SPEED_TRANSFER_FACTOR = 0.467;
+
     public static final double STEP_AXIS_STEP = 0.1;
 
     public static final MechanismGearing GEARING = new MechanismGearing(
@@ -765,6 +778,8 @@ public class Constants {
       Inches.of(-2.833),
       new Rotation2d(Degrees.of(90))
     );
+    // Not exact. For some reason using 15.0375 causes the fuel to exit from several locations relative to the robot.
+    public static final Distance ROBOT_TO_SHOOTER_HEIGHT = Inches.of(16);
 
     public static final class SETPOINTS {
 
@@ -900,6 +915,10 @@ public class Constants {
 
     public static final Translation3d SIMULATION_STATIC_OFFSET_TRANSLATION =
       new Translation3d(Meters.of(-0.171), Meters.of(-0.072), Meters.of(0.382));
+
+    // When fuel leaves the shooter, the exit angle is not the same as the hood angle. This offset accounts for this difference.
+    // I guess-and-checked to determine this value until we were scoring. In the season, ideally this type of offset would be determined with the CAD.
+    public static final Angle SIM_EXIT_ANGLE_OFFSET = Degrees.of(10);
 
     public static final class SETPOINTS {
 

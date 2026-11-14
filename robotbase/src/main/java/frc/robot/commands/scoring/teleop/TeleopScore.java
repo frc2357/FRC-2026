@@ -36,7 +36,7 @@ public class TeleopScore extends ParallelCommandGroup {
       new HoodSetAngle(Robot.shotCalculator::getCalculatedHoodAngle),
       new SequentialCommandGroup(
         new WaitUntilCommand(
-          Robot.shooter.isAtInitialTargetVelocity()
+          Robot.shooter.isAtInitialTargetVelocityTrigger()
         ).raceWith(
           new WaitUntilCommand(0.5).alongWith(
             new WaitUntilCommand(() -> !Robot.shotCalculator.isInAllianceZone())
@@ -45,7 +45,7 @@ public class TeleopScore extends ParallelCommandGroup {
         ),
         new ConditionalScoreFeed(
           isPositionedToShoot()
-            .and(Robot.shooter.isAtContinuousTargetVelocity())
+            .and(Robot.shooter.isAtContinuousTargetVelocityTrigger())
             .and(Robot.shotCalculator.fireControlApproval())
             .or(button)
         )

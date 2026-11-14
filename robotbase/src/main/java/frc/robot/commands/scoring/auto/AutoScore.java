@@ -25,7 +25,9 @@ public class AutoScore extends ParallelCommandGroup {
       new ShooterSetVelocity(shooterVelocity),
       new HoodSetAngle(hoodAngle),
       new SequentialCommandGroup(
-        new WaitUntilCommand(Robot.shooter.isAtContinuousTargetVelocity()),
+        new WaitUntilCommand(
+          Robot.shooter.isAtContinuousTargetVelocityTrigger()
+        ),
         new ScoreFeed()
       )
     );

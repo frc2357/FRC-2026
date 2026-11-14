@@ -4,6 +4,9 @@
 
 package frc.robot;
 
+import static edu.wpi.first.units.Units.Inches;
+import static edu.wpi.first.units.Units.Meters;
+
 import com.ctre.phoenix6.SignalLogger;
 import com.revrobotics.util.StatusLogger;
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
@@ -21,7 +24,10 @@ import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.Constants.ROBOT;
+import frc.robot.Constants.SHOOTER;
 import frc.robot.commands.StopAllMotors;
 import frc.robot.commands.controller.RumbleDriverController;
 import frc.robot.commands.drive.DefaultDrive;
@@ -44,9 +50,13 @@ import frc.robot.subsystems.kicker.Kicker;
 import frc.robot.subsystems.shooter.Shooter;
 import frc.robot.subsystems.tunnel.Tunnel;
 import frc.robot.triggers.ShiftWarning;
+import frc.robot.util.FuelSim;
 import frc.robot.vision.CameraManager;
 
 public class Robot extends TimedRobot {
+
+  public static FuelSim fuelSim;
+  public static double simFuelStored = 0;
 
   private Command m_autonomousCommand;
   public static DriverControls driverControls;
@@ -248,6 +258,41 @@ public class Robot extends TimedRobot {
   public void testExit() {}
 
   @Override
+  public void simulationInit() {
+    System.out.println("Configuring FuelSim");
+    fuelSim = new FuelSim("/AdvantageKit");
+    fuelSim.spawnStartingFuel();
+    fuelSim.setSubticks(1);
+    fuelSim.setLoggingFrequency(20);
+
+    fuelSim.start();
+    SmartDashboard.putData(
+      Commands.runOnce(() -> {
+        fuelSim.clearFuel();
+        fuelSim.spawnStartingFuel();
+      })
+        .withName("Reset Fuel")
+        .ignoringDisable(true)
+    );
+
+    fuelSim.registerRobot(
+      ROBOT.WIDTH.in(Meters),
+      ROBOT.LENGTH.in(Meters),
+      ROBOT.HEIGHT.in(Meters),
+      () -> swerve.getFieldRelativePose2d().plus(SHOOTER.ROBOT_TO_SHOOTER),
+      swerve::getCurrentFieldRelativeSpeeds
+    );
+    fuelSim.registerIntake(
+      ROBOT.LENGTH.div(2).in(Meters),
+      ROBOT.LENGTH.div(2).plus(Inches.of(12)).in(Meters),
+      -ROBOT.WIDTH.div(2).in(Meters),
+      ROBOT.WIDTH.div(2).in(Meters),
+      this::canSimIntake,
+      this::simIntakeFuel
+    );
+  }
+
+  @Override
   public void simulationPeriodic() {
     componentPosesPublisher.set(
       new Pose3d[] {
@@ -256,6 +301,21 @@ public class Robot extends TimedRobot {
         intakePivot.getHopperSimPose(),
       }
     );
+    fuelSim.updateSim();
+    SmartDashboard.putNumber("Sim Fuel Stored", simFuelStored);
+    SmartDashboard.putNumber("Blue Hub Score", FuelSim.Hub.BLUE_HUB.getScore());
+    SmartDashboard.putNumber("Red Hub Score", FuelSim.Hub.RED_HUB.getScore());
+  }
+
+  private boolean canSimIntake() {
+    return (
+      driverControls.isIntaking.getAsBoolean() &&
+      simFuelStored < Constants.ROBOT.MAX_FUEL_CAPACITY
+    );
+  }
+
+  private void simIntakeFuel() {
+    simFuelStored++;
   }
 
   public static void initializeTuningController() {
