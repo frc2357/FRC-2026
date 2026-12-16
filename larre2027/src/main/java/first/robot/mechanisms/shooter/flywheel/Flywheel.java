@@ -16,11 +16,11 @@ public class Flywheel implements Mechanism {
 
     private final TalonFX m_left_motor = new TalonFX(CanID.LEFT_FLYWHEEL_MOTOR, new CANBus(CANPort.CAN_S0));
     private final TalonFX m_right_motor = new TalonFX(CanID.RIGHT_FLYWHEEL_MOTOR, new CANBus(CANPort.CAN_S0));
-    private final Follower follower = new Follower(m_left_motor.getDeviceID(), MotorAlignmentValue.Opposed);
+    private final Follower m_follower = new Follower(m_left_motor.getDeviceID(), MotorAlignmentValue.Opposed);
 
     public Flywheel()
     {
-        m_right_motor.setControl(follower);
+        m_right_motor.setControl(m_follower);
     }
 
     public double getThrottle()
@@ -41,36 +41,6 @@ public class Flywheel implements Mechanism {
     }).named("Set rotations per second flywheel");
 
     }
-
-    /**
-     * Command to set and keep a certain rotations per second
-     * @param t_targetRPS The target rotations per second
-     * @param t_errorRPS How many rotations per second of error the flywheel doesn't correct
-     */
-    public Command keepRotationsPerSecond(TunableDouble t_targetRPS, TunableDouble t_errorRPS)
-    {
-        return this.run((coro) -> {
-            double targetRPS;
-            double errorRPS;
-            double guess;
-            double currentRPS;
-            while (true) {
-                targetRPS = t_targetRPS.get();
-                errorRPS = t_errorRPS.get();
-                guess = getThrottle();
-                currentRPS = getRotationsPerSecond();
-                if (currentRPS + errorRPS < targetRPS) {
-                    guess = Math.max(-1, Math.min(1, targetRPS / (currentRPS + errorRPS) * guess));
-                } else if(getRotationsPerSecond() - errorRPS > targetRPS) {
-                    guess = Math.max(-1, Math.min(1, targetRPS / (currentRPS - errorRPS) * guess));
-                }
-                m_left_motor.setThrottle(guess);
-                coro.yield();
-            }
-    }).named("Keep rotations per second flywheel");
-    }
-
-
 
     public Command stop()
     {
