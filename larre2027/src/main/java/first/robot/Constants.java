@@ -1,13 +1,11 @@
 package first.robot;
 
-import org.wpilib.hardware.bus.CANPort;
-
-import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
 
 public final class Constants {
-    public static final class FLOOR {
-        public static final CANPort MOTOR_CAN_PORT = CANPort.CAN_D0;
-        public static final int MOTOR_DEVICE_ID = 0;
-        public static final MotorType MOTOR_TYPE = MotorType.kBrushless;
+    public static final class GENERAL_MOTOR {
+        public static final ResetMode CONFIGURATION_RESET_MODE = ResetMode.kNoResetSafeParameters;
+        public static final PersistMode CONFIGURATION_PERSIST_MODE = PersistMode.kNoPersistParameters;
     }
 }

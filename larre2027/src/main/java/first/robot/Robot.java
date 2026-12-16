@@ -7,7 +7,14 @@ package first.robot;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.framework.OpModeRobot;
 
+import first.robot.mechanisms.feeder.Feeder;
+import first.robot.mechanisms.floor.Floor;
+import first.robot.mechanisms.tunnel.Tunnel;
+
 public class Robot extends OpModeRobot {
+  public final Floor floor = new Floor();
+  public final Feeder feeder = new Feeder();
+  public final Tunnel tunnel = new Tunnel();
 
   public Robot() {}
 
