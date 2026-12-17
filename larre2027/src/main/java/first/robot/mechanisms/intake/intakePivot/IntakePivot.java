@@ -33,7 +33,7 @@ public class IntakePivot implements Mechanism {
             double lastAngle = m_motorPosition.get();
             double changeAngle = 10;
 
-            m_pivotMotor.setThrottle(-1);
+            m_pivotMotor.setThrottle(1);
 
             while(Math.abs(changeAngle) > 1)
             {
@@ -55,7 +55,7 @@ public class IntakePivot implements Mechanism {
             double lastAngle = m_motorPosition.get();
             double changeAngle = 10;
 
-            m_pivotMotor.setThrottle(1);
+            m_pivotMotor.setThrottle(-1);
 
             while(Math.abs(changeAngle) > 1)
             {
