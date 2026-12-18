@@ -1,5 +1,6 @@
 package first.robot.mechanisms.intake.intakeRunner;
 
+import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.hardware.bus.CANPort;
 
@@ -20,12 +21,16 @@ public class IntakeRunner implements Mechanism {
         m_right_motor.setControl(m_follower);
     }
 
-    public void setThrottle(double throttle) {
-        m_left_motor.setThrottle(throttle);
+    public Command setThrottle(double throttle) {
+        return this.runRepeatedly(() -> {
+            m_left_motor.setThrottle(throttle);
+        }).named("Set intake runner throttle");
     }
 
-    public void stop() {
-        m_left_motor.setThrottle(0.0);
+    public Command stop() {
+        return this.run((coro) -> {
+            m_left_motor.setThrottle(0.0);
+        }).named("Stop intake runner");
     }
 
     public double getThrottle() {
