@@ -30,6 +30,7 @@ public class IntakePivot implements Mechanism {
             double throttleSign = moveUp ? 1 : -1;
 
             m_pivotMotor.setThrottle(IntakePivotConstants.INTAKE_PIVOT_THROTTLE * throttleSign);
+            
             do {
                 changeAngle = lastAngle - m_motorPosition.get();
                 lastAngle = m_motorPosition.get();
