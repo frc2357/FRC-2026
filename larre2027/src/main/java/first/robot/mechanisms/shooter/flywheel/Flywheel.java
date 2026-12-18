@@ -35,7 +35,7 @@ public class Flywheel implements Mechanism {
 
     public Command setThrottle(double throttle) 
     {
-        return this.run((coro) -> 
+        return this.runRepeatedly(() -> 
     {
         m_left_motor.setThrottle(throttle);
     }).named("Set rotations per second flywheel");
