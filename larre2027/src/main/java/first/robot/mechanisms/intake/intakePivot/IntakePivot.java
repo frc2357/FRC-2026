@@ -12,60 +12,33 @@ import org.wpilib.command3.Command;
 
 public class IntakePivot implements Mechanism {
     public static final TalonFX m_pivotMotor = new TalonFX(CanID.INTAKE_PIVOT_MOTOR, new CANBus(CANPort.CAN_S0));
-    private final Supplier<Double> m_motorPosition = getEncoderPositionSupplier();
+    private final Supplier<Double> m_motorPosition = () -> getEncoderPosition();
 
     IntakePivot() {}
 
     public double getEncoderPosition()
     {
-        return m_pivotMotor.getPosition(false).getValueAsDouble();
-    }
-
-    public Supplier<Double> getEncoderPositionSupplier()
-    {
-        return () -> m_pivotMotor.getPosition(false).getValueAsDouble();
+        return m_pivotMotor.getPosition().getValueAsDouble();
     }
     
     //The idea is to run the motor until it can't move further anymore then stop it.
-    public Command intakeUp()
+    public Command intakeMove(boolean moveUp)
     {
         return this.run((coro) -> {
             double lastAngle = m_motorPosition.get();
-            double changeAngle = 10;
+            double changeAngle;
+            double throttleSign = moveUp ? 1 : -1;
 
-            m_pivotMotor.setThrottle(1);
-
-            while(Math.abs(changeAngle) > 1)
-            {
-                // reminds me of some fibonacci algorythms but opposite now
+            m_pivotMotor.setThrottle(IntakePivotConstants.INTAKE_PIVOT_THROTTLE * throttleSign);
+            do {
                 changeAngle = lastAngle - m_motorPosition.get();
                 lastAngle = m_motorPosition.get();
                 coro.yield();
-            }
+            } while(Math.abs(changeAngle) > IntakePivotConstants.INTAKE_PIVOT_STOP_TOLERANCE);
 
-            m_pivotMotor.setThrottle(0);
+            m_pivotMotor.setThrottle(IntakePivotConstants.INTAKE_PIVOT_STOP_THROTTLE);
 
-        }).named("Lift intake up");
+        }).named("Move intake pivot");
 
-    }
-
-    public Command intakeDown()
-    {
-        return this.run((coro) -> {
-            double lastAngle = m_motorPosition.get();
-            double changeAngle = 10;
-
-            m_pivotMotor.setThrottle(-1);
-
-            while(Math.abs(changeAngle) > 1)
-            {
-                changeAngle = lastAngle - m_motorPosition.get();
-                lastAngle = m_motorPosition.get();
-                coro.yield();
-            }
-
-            m_pivotMotor.setThrottle(0);
-
-        }).named("Lift intake down");
     }
 }
