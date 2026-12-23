@@ -6,13 +6,13 @@ package first.robot;
 
 import org.wpilib.command3.Scheduler;
 import org.wpilib.framework.OpModeRobot;
-
 import first.robot.mechanisms.shooter.Shooter;
+import first.robot.mechanisms.intake.intakePivot.IntakePivot;
 
 public class Robot extends OpModeRobot {
+  public final Shooter m_shooter = new Shooter();
+  public final IntakePivot m_intakePivot = new IntakePivot();
 
-  public final Shooter shooter = new Shooter();
-  
   public Robot() {}
 
   @Override

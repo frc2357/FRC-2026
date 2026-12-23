@@ -38,7 +38,7 @@ public class Flywheel implements Mechanism {
         return this.runRepeatedly(() -> 
     {
         m_left_motor.setThrottle(throttle);
-    }).named("Set rotations per second flywheel");
+    }).named("Set flywheel throttle");
 
     }
 

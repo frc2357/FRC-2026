@@ -14,7 +14,7 @@ public class IntakePivot implements Mechanism {
     public static final TalonFX m_pivotMotor = new TalonFX(CanID.INTAKE_PIVOT_MOTOR, new CANBus(CANPort.CAN_S0));
     private final Supplier<Double> m_motorPosition = () -> getEncoderPosition();
 
-    IntakePivot() {}
+    public IntakePivot() {}
 
     public double getEncoderPosition()
     {
