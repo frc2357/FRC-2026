@@ -1,0 +1,176 @@
+[
+  {
+    "name": "\/Preferences\/Passing Shooter Curve\/Setpoint: 200.00 in",
+    "type": "double",
+    "value": 47,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Passing Shooter Curve\/Setpoint: 300.00 in",
+    "type": "double",
+    "value": 57,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Passing Shooter Curve\/Setpoint: 400.00 in",
+    "type": "double",
+    "value": 70,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Passing Shooter Curve\/Setpoint: 651.22 in",
+    "type": "double",
+    "value": 70,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Passing Hood Curve\/Setpoint: 200.00 in",
+    "type": "double",
+    "value": 16,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Passing Hood Curve\/Setpoint: 300.00 in",
+    "type": "double",
+    "value": 24,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Passing Hood Curve\/Setpoint: 400.00 in",
+    "type": "double",
+    "value": 34,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Passing Hood Curve\/Setpoint: 651.22 in",
+    "type": "double",
+    "value": 34,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Shooter Curve\/Setpoint: 43.00 in",
+    "type": "double",
+    "value": 43,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Shooter Curve\/Setpoint: 75.00 in",
+    "type": "double",
+    "value": 45.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Shooter Curve\/Setpoint: 100.00 in",
+    "type": "double",
+    "value": 46,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Shooter Curve\/Setpoint: 127.00 in",
+    "type": "double",
+    "value": 47.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Shooter Curve\/Setpoint: 150.00 in",
+    "type": "double",
+    "value": 50.25,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Shooter Curve\/Setpoint: 175.00 in",
+    "type": "double",
+    "value": 52.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Shooter Curve\/Setpoint: 205.00 in",
+    "type": "double",
+    "value": 56,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Hood Curve\/Setpoint: 43.00 in",
+    "type": "double",
+    "value": 1,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Hood Curve\/Setpoint: 75.00 in",
+    "type": "double",
+    "value": 4,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Hood Curve\/Setpoint: 100.00 in",
+    "type": "double",
+    "value": 5.5,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Hood Curve\/Setpoint: 127.00 in",
+    "type": "double",
+    "value": 11,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Hood Curve\/Setpoint: 150.00 in",
+    "type": "double",
+    "value": 12.999999999999998,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Hood Curve\/Setpoint: 175.00 in",
+    "type": "double",
+    "value": 17,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/Hood Curve\/Setpoint: 205.00 in",
+    "type": "double",
+    "value": 19.000000000000004,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/ToF Curve\/Setpoint: 43.00 in",
+    "type": "double",
+    "value": 0.982,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/ToF Curve\/Setpoint: 75.00 in",
+    "type": "double",
+    "value": 1.192,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/ToF Curve\/Setpoint: 100.00 in",
+    "type": "double",
+    "value": 1.186,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/ToF Curve\/Setpoint: 127.00 in",
+    "type": "double",
+    "value": 1.112,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/ToF Curve\/Setpoint: 150.00 in",
+    "type": "double",
+    "value": 1.166,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/ToF Curve\/Setpoint: 175.00 in",
+    "type": "double",
+    "value": 1.134,
+    "properties": {"persistent": true}
+  },
+  {
+    "name": "\/Preferences\/ToF Curve\/Setpoint: 205.00 in",
+    "type": "double",
+    "value": 1.162,
+    "properties": {"persistent": true}
+  }
+]
