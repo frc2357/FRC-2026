@@ -28,13 +28,13 @@ public class MatchTeleop implements OpMode {
   private void configureKeyBindings() {
     final Trigger panicFlywheelTrigger = m_CmdController.dpadRight();
 
-    panicFlywheelTrigger.ifTrue(m_robot.m_shooter.SetFlywheelThrottle(m_controller.getLeftY()));
+    panicFlywheelTrigger.onTrue(m_robot.m_shooter.SetFlywheelThrottle(m_controller.getLeftY()));
     panicFlywheelTrigger.onFalse(m_robot.m_shooter.SetFlywheelThrottle(0));
 
     final Trigger intakeUpTrigger = m_CmdController.dpadUp();
     final Trigger intakeDownTrigger = m_CmdController.dpadDown();
 
-    intakeUpTrigger.ifTrue(m_robot.m_intakePivot.intakeMove(true));
-    intakeDownTrigger.ifTrue(m_robot.m_intakePivot.intakeMove(false));
+    intakeUpTrigger.retryWhileTrue(m_robot.m_intakePivot.intakeMove(true));
+    intakeDownTrigger.retryWhileTrue(m_robot.m_intakePivot.intakeMove(false));
   }
 }

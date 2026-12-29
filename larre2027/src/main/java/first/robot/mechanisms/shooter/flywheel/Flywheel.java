@@ -53,8 +53,4 @@ public class Flywheel implements Mechanism {
         m_left_motor.stopMotor();
     }).withPriority(Command.HIGHEST_PRIORITY).named("Stop flywheel");
     }
-
-    public TunableDouble[] initFlywheelTunables() {
-        return new TunableDouble[]{Tunables.addDouble("Flywheel Target RPS", 0.0), Tunables.addDouble("Flywheel Error RPS", 0.0)};
-    }
 }
