@@ -17,7 +17,7 @@ import org.wpilib.command3.button.CommandXboxController;
 @Teleop(name = "Match")
 public class MatchTeleop implements OpMode {
   private final Robot m_robot;
-  private final CommandXboxController m_controller = new CommandXboxController(0);
+  private final CommandXboxController m_controller = new CommandXboxController(MatchTeleopConstants.DEFAULT_CONTROLLER_PORT);
 
   public MatchTeleop(Robot robot) {
     m_robot = robot;
@@ -29,8 +29,8 @@ public class MatchTeleop implements OpMode {
     final Trigger flywheelSpeedDownTrigger = m_controller.leftBumper();
 
 
-    flywheelSpeedUpTrigger.ifTrue(m_robot.m_shooter.SetFlywheelThrottle(Math.max(m_robot.m_shooter.getFlywheelThrottle() + MatchTeleopConstants.FLYWHEEL_SPEED_INCREMENT, 1.0)));
-    flywheelSpeedDownTrigger.ifTrue(m_robot.m_shooter.SetFlywheelThrottle(Math.min(m_robot.m_shooter.getFlywheelThrottle() - MatchTeleopConstants.FLYWHEEL_SPEED_INCREMENT, 0.0)));
+    flywheelSpeedUpTrigger.ifTrue(m_robot.m_shooter.SetFlywheelThrottle(Math.max(m_robot.m_shooter.getFlywheelThrottle() - MatchTeleopConstants.FLYWHEEL_SPEED_INCREMENT, -1.0)));
+    flywheelSpeedDownTrigger.ifTrue(m_robot.m_shooter.SetFlywheelThrottle(Math.min(m_robot.m_shooter.getFlywheelThrottle() + MatchTeleopConstants.FLYWHEEL_SPEED_INCREMENT, 0.0)));
 
     final Trigger intakeUpTrigger = m_controller.dpadUp();
     final Trigger intakeDownTrigger = m_controller.dpadDown();

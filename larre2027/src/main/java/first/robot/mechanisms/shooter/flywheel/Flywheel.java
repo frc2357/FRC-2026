@@ -38,8 +38,13 @@ public class Flywheel implements Mechanism {
         return this.runRepeatedly(() -> 
     {
         m_left_motor.setThrottle(throttle);
-    }).named("Set flywheel throttle");
+    }).whenCanceled(this::onCancel)
+    .named("Set flywheel throttle");
 
+    }
+
+    private void onCancel() {
+        m_left_motor.stopMotor();
     }
 
     public Command stop()

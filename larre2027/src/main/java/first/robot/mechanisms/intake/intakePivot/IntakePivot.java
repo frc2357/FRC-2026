@@ -5,6 +5,8 @@ import java.util.function.Supplier;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.hardware.bus.CANPort;
 
+import org.wpilib.tunable.TunableDouble;
+
 import com.ctre.phoenix6.CANBus;
 import first.robot.constants.CanID;
 import org.wpilib.command3.Command;
@@ -12,7 +14,7 @@ import org.wpilib.command3.Command;
 
 public class IntakePivot implements Mechanism {
     public static final TalonFX m_pivotMotor = new TalonFX(CanID.INTAKE_PIVOT_MOTOR, new CANBus(CANPort.CAN_S0));
-    private final Supplier<Double> m_motorPosition = () -> getEncoderPosition();
+    private final TunableDouble m_motorPosition = TunableDouble.create(IntakePivotConstants.INTAKE_PIVOT_STOP_TOLERANCE);
 
     public IntakePivot() {}
 
@@ -38,8 +40,20 @@ public class IntakePivot implements Mechanism {
             } while(Math.abs(changeAngle) > IntakePivotConstants.INTAKE_PIVOT_STOP_TOLERANCE);
 
             m_pivotMotor.setThrottle(IntakePivotConstants.INTAKE_PIVOT_STOP_THROTTLE);
+            m_pivotMotor.stopMotor();
 
-        }).named("Move intake pivot");
+        }).whenCanceled(this::onCancel)
+        .named("Move intake pivot");
 
+    }
+
+    private void onCancel() {
+        m_pivotMotor.stopMotor();
+    }
+
+    private Command stopMotor() {
+        return this.run((coro) -> {
+            m_pivotMotor.stopMotor();
+        }).withPriority(Command.HIGHEST_PRIORITY).named("Stop intake pivot");
     }
 }

@@ -16,4 +16,8 @@ public class Shooter {
     public double getFlywheelThrottle() {
         return flywheel.getThrottle();
     }
+
+    public Command stopFlywheel() {
+        return flywheel.stop();
+    }
 }
