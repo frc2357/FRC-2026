@@ -4,8 +4,6 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.hardware.bus.CANPort;
-import org.wpilib.tunable.TunableDouble;
-import org.wpilib.tunable.Tunables;
 
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.controls.Follower;

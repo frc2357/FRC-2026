@@ -1,7 +1,6 @@
 package first.robot.mechanisms.intake.intakePivot;
 
 import com.ctre.phoenix6.hardware.TalonFX;
-import java.util.function.Supplier;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.hardware.bus.CANPort;
 

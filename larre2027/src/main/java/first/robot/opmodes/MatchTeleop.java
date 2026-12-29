@@ -6,7 +6,6 @@ package first.robot.opmodes;
 
 import first.robot.Robot;
 
-import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.Trigger;
 import org.wpilib.driverstation.XboxController;
 import org.wpilib.opmode.OpMode;
