@@ -6,17 +6,21 @@ package first.robot;
 
 import org.wpilib.command3.Scheduler;
 import org.wpilib.framework.OpModeRobot;
+import org.wpilib.telemetry.Telemetry;
+
 import first.robot.mechanisms.shooter.Shooter;
-import first.robot.mechanisms.intake.intakePivot.IntakePivot;
+import first.robot.mechanisms.intake.Intake;
+import org.wpilib.system.Timer;
 
 public class Robot extends OpModeRobot {
   public final Shooter m_shooter = new Shooter();
-  public final IntakePivot m_intakePivot = new IntakePivot();
+  public final Intake m_intake = new Intake();
 
   public Robot() {}
 
   @Override
   public void robotPeriodic() {
     Scheduler.getDefault().run();
+    Telemetry.getTable("Sys Time").log("time", Timer.getTimestamp());
   }
 }

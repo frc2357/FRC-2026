@@ -6,10 +6,14 @@ package first.robot.opmodes;
 
 import first.robot.Robot;
 
+import java.util.function.Supplier;
+
+import org.wpilib.command3.Command;
 import org.wpilib.command3.Trigger;
 import org.wpilib.driverstation.XboxController;
 import org.wpilib.opmode.OpMode;
 import org.wpilib.opmode.Teleop;
+import org.wpilib.telemetry.Telemetry;
 import org.wpilib.command3.button.CommandXboxController;
 
 
@@ -26,14 +30,16 @@ public class MatchTeleop implements OpMode {
 
   private void configureKeyBindings() {
     final Trigger panicFlywheelTrigger = m_CmdController.dpadRight();
+    final Supplier getRightY = () -> m_controller.getRightY();
 
-    panicFlywheelTrigger.onTrue(m_robot.m_shooter.SetFlywheelThrottle(m_controller.getLeftY()));
-    panicFlywheelTrigger.onFalse(m_robot.m_shooter.SetFlywheelThrottle(0));
+    panicFlywheelTrigger.retryWhileTrue(m_robot.m_shooter.setFlywheelThrottle(getRightY));
+    panicFlywheelTrigger.onFalse(m_robot.m_shooter.setFlywheelThrottle(0));
 
     final Trigger intakeUpTrigger = m_CmdController.dpadUp();
     final Trigger intakeDownTrigger = m_CmdController.dpadDown();
 
-    intakeUpTrigger.retryWhileTrue(m_robot.m_intakePivot.intakeMove(true));
-    intakeDownTrigger.retryWhileTrue(m_robot.m_intakePivot.intakeMove(false));
+    intakeUpTrigger.onTrue(m_robot.m_intake.intakeMove(true));
+    intakeDownTrigger.onTrue(m_robot.m_intake.intakeMove(false));
+
   }
 }

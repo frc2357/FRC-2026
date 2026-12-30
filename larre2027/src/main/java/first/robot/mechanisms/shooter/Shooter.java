@@ -1,23 +1,30 @@
 package first.robot.mechanisms.shooter;
 
+import java.util.function.Supplier;
+
 import org.wpilib.command3.Command;
+import org.wpilib.telemetry.Telemetry;
 
 import first.robot.mechanisms.shooter.flywheel.Flywheel;
 
 public class Shooter {
-    private final Flywheel flywheel = new Flywheel();
+    private final Flywheel m_flywheel = new Flywheel();
 
     public Shooter() {}
 
-    public Command SetFlywheelThrottle(double throttle) {
-        return flywheel.setThrottle(throttle);
+    public Command setFlywheelThrottle(double throttle) {
+        return m_flywheel.setThrottle(throttle);
+    }
+
+    public Command setFlywheelThrottle(Supplier<Double> throttle) {
+        return m_flywheel.setThrottleWithSupplier(throttle);
     }
 
     public double getFlywheelThrottle() {
-        return flywheel.getThrottle();
+        return m_flywheel.getThrottle();
     }
 
     public Command stopFlywheel() {
-        return flywheel.stop();
+        return m_flywheel.stop();
     }
 }
