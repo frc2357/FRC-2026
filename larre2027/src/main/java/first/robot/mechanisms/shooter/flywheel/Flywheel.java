@@ -4,12 +4,14 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.hardware.bus.CANPort;
-import org.wpilib.tunable.TunableDouble;
-import org.wpilib.tunable.Tunables;
+import org.wpilib.telemetry.Telemetry;
 
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.controls.Follower;
 import first.robot.constants.CanID;
+
+import java.util.function.Supplier;
+
 import org.wpilib.command3.Command;
 
 public class Flywheel implements Mechanism {
@@ -35,11 +37,23 @@ public class Flywheel implements Mechanism {
 
     public Command setThrottle(double throttle) 
     {
+        Telemetry.getTable("flywheel").log("throttle", throttle);
         return this.runRepeatedly(() -> 
     {
         m_left_motor.setThrottle(throttle);
-    }).named("Set rotations per second flywheel");
+    }).named("Set flywheel throttle");
 
+    }
+
+    public Command setThrottleWithSupplier(Supplier<Double> throttle)
+    {
+        return this.runRepeatedly(() -> {
+            m_left_motor.setThrottle(throttle.get());
+        }).named("Set throttle with supplier");
+    }
+
+    private void onCancel() {
+        m_left_motor.stopMotor();
     }
 
     public Command stop()
@@ -47,9 +61,5 @@ public class Flywheel implements Mechanism {
         return this.run((coro) -> {
         m_left_motor.stopMotor();
     }).withPriority(Command.HIGHEST_PRIORITY).named("Stop flywheel");
-    }
-
-    public TunableDouble[] initFlywheelTunables() {
-        return new TunableDouble[]{Tunables.addDouble("Flywheel Target RPS", 0.0), Tunables.addDouble("Flywheel Error RPS", 0.0)};
     }
 }
